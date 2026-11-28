@@ -30,8 +30,7 @@ ROWS = [
      "fitch-affirms-bocom-bbm-local-currency-idr-at-bbb-upgrades-viability-rating-to-bb-18-06-2024"),
     ("CPFL Energia", "State Grid", "Moody's", "2025-07-25", "global", "corporate",
      "Ba1 (capped by sovereign)", "Baa2", 2, "",
-     "https://app.researchpool.com/provider/moodys-investors-service/"
-     "moodys-ratings-assigns-baa2-to-cpfl-energia-outlook-stable-FLirrGYHQw"),
+     "https://ri.cpfl.com.br/Download.aspx?Arquivo=7iYHYY1h1Bs2aYcO3v55EA==&linguagem=pt"),
     ("Ampla", "Enel Americas", "S&P", "2017-03-06", "global", "corporate",
      "bb-", "BB", 1, "",
      "https://www.enel.com.br/content/dam/enel-br/investidores/rating/2017_MARCO.pdf"),

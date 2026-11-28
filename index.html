@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Implicit Support Dataset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a research appendix, precise and calm, like a working-paper data annex.
+   IDEA: a rating committee's notch ladder, each action one rung of uplift.
+   PICTURE: large horizontal notch bars, one per rating action, banks in pink.
+   COLOUR and TYPE: ice ground, ink text, one hot pink for banks; Space Grotesk + Inter.
+   LAYOUT: finding and figures first, chart, table, method, then code and CSV. */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f3f8);--muted:light-dark(#3d5a66,#9ab9c4);--panel:light-dark(#ffffff,#0c3242);--line:light-dark(#b9d9e4,#1d4a5c);--track:light-dark(#eef7fa,#0a2b39);--pink:#ff2e7e;--bar:light-dark(#06222e,#7fd3ec)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(32px,4.6vw,52px)}
+h2{font-size:clamp(24px,2.6vw,32px);margin-top:8px}
+p{max-width:68ch;margin:0 0 12px}
+.lede{font-size:17px;color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.fig-n{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fig-n b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1}
+.fig-n span{font-size:13px;color:var(--muted)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px clamp(12px,2vw,22px)}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.lab{font-size:14px;line-height:1.3}
+.lab small{display:block;font-size:13px;color:var(--muted)}
+.track{position:relative;height:28px;background:var(--track);border-radius:4px;display:grid;grid-template-columns:repeat(5,1fr)}
+.track i{border-inline-end:1px dashed var(--line)}
+.fill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--bar);border-radius:4px;transform-origin:left;animation:grow .7s ease-out both}
+.fill.bank{background:var(--pink)}
+.val{position:absolute;inset-block:0;display:flex;align-items:center;font-weight:600;font-size:14px;white-space:nowrap;padding-inline-start:8px}
+.axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;font-size:13px;color:var(--muted);margin-top:6px}
+.axis div{display:flex;justify-content:space-between}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin-top:12px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px;background:var(--bar)}
+.key span.b::before{background:var(--pink)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.fill{animation:none}}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px}
+td.num,th.num{text-align:end;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+a{color:inherit;text-decoration-color:var(--pink);text-underline-offset:3px}td a{overflow-wrap:anywhere}
+ul{padding-inline-start:20px;margin:0 0 12px}li{margin-bottom:6px}
+.codehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 8px}
+.codehead h3{margin:0;font:600 17px Inter,sans-serif}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0;max-height:560px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media(max-width:860px){.top,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row,.axis{grid-template-columns:minmax(0,1fr)}.axis>span{display:none}.row{gap:6px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Group support lifted ratings by 0 to 5 notches, with no parent guarantee</h1>
+      <p class="small" style="font-weight:600;color:var(--ink)">Preliminary results, work in progress. Please do not cite or circulate.</p>
+      <p class="lede">A pilot dataset of eight credit-rating actions on six Brazilian subsidiaries (2017–2026). In each, the agency reports a stand-alone profile and an uplift for expected support from the parent group.</p>
+      <div class="figs">
+        <div class="fig-n"><b>8</b><span>rating actions, 6 issuers</span></div>
+        <div class="fig-n"><b>0–5</b><span>notches of uplift (median 1.5)</span></div>
+        <div class="fig-n"><b>3.3</b><span>mean uplift, banks (3 actions)</span></div>
+        <div class="fig-n"><b>0.8</b><span>mean uplift, non-financial (5 actions)</span></div>
+      </div>
+    </div>
+    <div class="chart" aria-label="Bar chart of uplift notches per rating action">
+      <div id="bars"></div>
+      <div class="axis"><span></span><div><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5 notches</span></div></div>
+      <div class="key"><span class="b">Bank (separate agency criteria)</span><span>Non-financial company</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Group membership alone did not earn uplift</h2>
+  <p>Engie Brasil shares ownership and branding with its parent, yet Fitch rated it on its stand-alone profile in March 2026, citing a weak link to the parent. In July 2026 Engie anchored a capital increase by contributing its 40% stake in Jirau Energia, and in August 2026 Fitch reassessed parent support and added one notch. Banco Volkswagen received five notches on a national scale, based on its role in the Volkswagen Group. The pattern suggests agencies reward observable behaviour and strategic integration rather than ownership as such.</p>
+  <div class="scroll" style="margin-top:18px">
+    <table class="stack">
+      <thead><tr><th>Issuer</th><th>Parent group</th><th>Agency</th><th>Date</th><th>Scale</th><th>Stand-alone</th><th>Final rating</th><th class="num">Uplift</th><th>Note</th><th>Source</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:10px">Each row links to the agency's report, or to the copy the issuer published where the agency page is not public. Fitch pages may ask for a free registration.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div>
+    <h2>Method</h2>
+    <ul>
+      <li>Unit of observation: one rating action, not one company. Banco BOCOM BBM and Engie Brasil each appear twice.</li>
+      <li>Inclusion: the agency publishes the issuer's stand-alone credit profile and states that there is no explicit parent guarantee.</li>
+      <li>Uplift: final rating minus stand-alone profile, in notches, as attributed by the agency to group support. For Fitch banks, the stand-alone profile is the Viability Rating (VR) and the final rating is the local-currency IDR.</li>
+      <li>Agencies: S&amp;P, Fitch and Moody's, 2017–2026.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Limits</h2>
+    <ul>
+      <li>The sample is small and illustrative, not representative.</li>
+      <li>Banks are rated under separate criteria, so bank and non-financial uplifts are not strictly comparable.</li>
+      <li>National-scale notches (Banco Volkswagen) are not comparable to global-scale notches.</li>
+      <li>Averages by agency or sector rest on one to five observations and should not be read as estimates.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Code and data</h2>
+  <p>The Python script below rebuilds the dataset, prints the summary statistics shown above and draws the chart as a PNG. It needs pandas and matplotlib.</p>
+  <div class="codehead"><h3>implicit_support_analysis.py</h3><button type="button" data-copy="py">Copy code</button></div>
+  <pre><code id="py">&quot;&quot;&quot;Implicit support in credit ratings of Brazilian subsidiaries: pilot dataset.
+
+Each row is one rating action in which the agency reports the issuer&#x27;s
+stand-alone credit profile and no explicit parent guarantee. &quot;uplift_notches&quot;
+is the number of notches the agency added for expected group support.
+
+Source: rating reports by S&amp;P, Fitch and Moody&#x27;s (2017-2026); the URL of each
+report is in the source_url column. Illustrative sample:
+bank criteria differ from corporate criteria, and national-scale notches are
+not comparable to global-scale notches.
+&quot;&quot;&quot;
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+ROWS = [
+    # issuer, parent group, agency, date, scale, sector,
+    # stand-alone profile, final rating, uplift_notches, note, source_url
+    (&quot;Banco Volkswagen&quot;, &quot;Volkswagen Group&quot;, &quot;S&amp;P&quot;, &quot;2026-04-28&quot;, &quot;national&quot;, &quot;bank&quot;,
+     &quot;bra&quot;, &quot;brAAA&quot;, 5, &quot;&quot;,
+     &quot;https://www.vwfs.com.br/content/dam/bluelabel/valid/www-vwfs-com-br/rating/&quot;
+     &quot;VOLKSWAGEN-FINANCIAL-SERVICES-2026-RELATORIO-DE-CREDITO-AAA-SP.pdf&quot;),
+    (&quot;Banco BOCOM BBM&quot;, &quot;Bank of Communications&quot;, &quot;Fitch&quot;, &quot;2023-08-16&quot;, &quot;global&quot;, &quot;bank&quot;,
+     &quot;bb- (VR)&quot;, &quot;BBB- (LC IDR)&quot;, 3, &quot;&quot;,
+     &quot;https://www.fitchratings.com/research/pt/banks/&quot;
+     &quot;fitch-affirms-bocom-bbm-local-currency-idr-at-bbb-national-rating-at-aaa-bra-16-08-2023&quot;),
+    (&quot;Banco BOCOM BBM&quot;, &quot;Bank of Communications&quot;, &quot;Fitch&quot;, &quot;2024-06-18&quot;, &quot;global&quot;, &quot;bank&quot;,
+     &quot;bb (VR)&quot;, &quot;BBB- (LC IDR)&quot;, 2, &quot;&quot;,
+     &quot;https://www.fitchratings.com/research/banks/&quot;
+     &quot;fitch-affirms-bocom-bbm-local-currency-idr-at-bbb-upgrades-viability-rating-to-bb-18-06-2024&quot;),
+    (&quot;CPFL Energia&quot;, &quot;State Grid&quot;, &quot;Moody&#x27;s&quot;, &quot;2025-07-25&quot;, &quot;global&quot;, &quot;corporate&quot;,
+     &quot;Ba1 (capped by sovereign)&quot;, &quot;Baa2&quot;, 2, &quot;&quot;,
+     &quot;https://app.researchpool.com/provider/moodys-investors-service/&quot;
+     &quot;moodys-ratings-assigns-baa2-to-cpfl-energia-outlook-stable-FLirrGYHQw&quot;),
+    (&quot;Ampla&quot;, &quot;Enel Americas&quot;, &quot;S&amp;P&quot;, &quot;2017-03-06&quot;, &quot;global&quot;, &quot;corporate&quot;,
+     &quot;bb-&quot;, &quot;BB&quot;, 1, &quot;&quot;,
+     &quot;https://www.enel.com.br/content/dam/enel-br/investidores/rating/2017_MARCO.pdf&quot;),
+    (&quot;Engie Brasil&quot;, &quot;Engie&quot;, &quot;Fitch&quot;, &quot;2026-08-10&quot;, &quot;global&quot;, &quot;corporate&quot;,
+     &quot;bbb-&quot;, &quot;BBB (LC IDR)&quot;, 1, &quot;after parent&#x27;s in-kind capital contribution (Jirau stake)&quot;,
+     &quot;https://www.fitchratings.com/research/pt/corporate-finance/&quot;
+     &quot;fitch-upgrades-engie-brasil-lc-idr-to-bbb-affirms-fc-idr-at-bb-outlook-stable-10-08-2026&quot;),
+    (&quot;Engie Brasil&quot;, &quot;Engie&quot;, &quot;Fitch&quot;, &quot;2026-03-10&quot;, &quot;global&quot;, &quot;corporate&quot;,
+     &quot;bbb- (implied)&quot;, &quot;BBB- (LC IDR)&quot;, 0, &quot;rated on stand-alone profile; weak parent linkage&quot;,
+     &quot;https://www.fitchratings.com/research/pt/corporate-finance/&quot;
+     &quot;fitch-assigns-aaa-bra-to-engie-brasils-proposed-16th-debentures-issuance-10-03-2026&quot;),
+    (&quot;Raízen&quot;, &quot;Shell / Cosan&quot;, &quot;Fitch&quot;, &quot;2026-02-09&quot;, &quot;global&quot;, &quot;corporate&quot;,
+     &quot;b&quot;, &quot;B&quot;, 0, &quot;no adjustment to stand-alone profile&quot;,
+     &quot;https://investidor10.com.br/acoes/link_comunicado/RAIZ3/31550&quot;),
+]
+
+COLUMNS = [&quot;issuer&quot;, &quot;parent_group&quot;, &quot;agency&quot;, &quot;date&quot;, &quot;scale&quot;, &quot;sector&quot;,
+           &quot;standalone_profile&quot;, &quot;final_rating&quot;, &quot;uplift_notches&quot;, &quot;note&quot;, &quot;source_url&quot;]
+
+
+def build_dataset() -&gt; pd.DataFrame:
+    df = pd.DataFrame(ROWS, columns=COLUMNS)
+    df[&quot;date&quot;] = pd.to_datetime(df[&quot;date&quot;])
+    return df.sort_values(&quot;date&quot;).reset_index(drop=True)
+
+
+def summarise(df: pd.DataFrame) -&gt; None:
+    u = df[&quot;uplift_notches&quot;]
+    print(f&quot;Rating actions: {len(df)}&quot;)
+    print(f&quot;Distinct issuers: {df[&#x27;issuer&#x27;].nunique()}&quot;)
+    print(f&quot;Uplift range: {u.min()} to {u.max()} notches&quot;)
+    print(f&quot;Mean uplift: {u.mean():.2f}  Median uplift: {u.median():.1f}&quot;)
+    print(f&quot;Actions with no uplift: {(u == 0).sum()}&quot;)
+    print(&quot;\nMean uplift by sector:&quot;)
+    print(df.groupby(&quot;sector&quot;)[&quot;uplift_notches&quot;].agg([&quot;count&quot;, &quot;mean&quot;]).round(2))
+    print(&quot;\nMean uplift by agency:&quot;)
+    print(df.groupby(&quot;agency&quot;)[&quot;uplift_notches&quot;].agg([&quot;count&quot;, &quot;mean&quot;]).round(2))
+
+
+def plot(df: pd.DataFrame, path: str = &quot;implicit_support_uplift.png&quot;) -&gt; None:
+    d = df.sort_values(&quot;uplift_notches&quot;)
+    labels = [f&quot;{r.issuer} ({r.agency}, {r.date:%b %Y})&quot; for r in d.itertuples()]
+    colors = [&quot;#e0115f&quot; if s == &quot;bank&quot; else &quot;#0b1f4b&quot; for s in d[&quot;sector&quot;]]
+    fig, ax = plt.subplots(figsize=(9, 4.8))
+    ax.barh(labels, d[&quot;uplift_notches&quot;], color=colors)
+    for y, v in enumerate(d[&quot;uplift_notches&quot;]):
+        ax.text(v + 0.08, y, str(v), va=&quot;center&quot;, fontsize=9)
+    ax.set_xlabel(&quot;Rating uplift attributed to group support (notches)&quot;)
+    ax.set_xlim(0, 5.8)
+    ax.set_title(&quot;Implicit support uplift in eight rating actions, Brazil 2017-2026&quot;)
+    ax.spines[[&quot;top&quot;, &quot;right&quot;]].set_visible(False)
+    fig.text(0.01, 0.01, &quot;Magenta = banks (separate criteria). Banco Volkswagen is national scale.&quot;,
+             fontsize=8)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.savefig(path, dpi=200)
+
+
+if __name__ == &quot;__main__&quot;:
+    data = build_dataset()
+    data.to_csv(&quot;implicit_support_dataset.csv&quot;, index=False, date_format=&quot;%Y-%m-%d&quot;)
+    summarise(data)
+    plot(data)
+</code></pre>
+  <div class="codehead"><h3>Output</h3></div>
+  <pre><code>Rating actions: 8
+Distinct issuers: 6
+Uplift range: 0 to 5 notches
+Mean uplift: 1.75  Median uplift: 1.5
+Actions with no uplift: 2
+
+Mean uplift by sector:
+           count  mean
+sector                
+bank           3  3.33
+corporate      5  0.80
+
+Mean uplift by agency:
+         count  mean
+agency              
+Fitch        5   1.2
+Moody&#x27;s      1   2.0
+S&amp;P          2   3.0
+</code></pre>
+  <div class="codehead"><h3>implicit_support_dataset.csv</h3><button type="button" data-copy="csv">Copy CSV</button></div>
+  <pre><code id="csv">issuer,parent_group,agency,date,scale,sector,standalone_profile,final_rating,uplift_notches,note,source_url
+Ampla,Enel Americas,S&amp;P,2017-03-06,global,corporate,bb-,BB,1,,https://www.enel.com.br/content/dam/enel-br/investidores/rating/2017_MARCO.pdf
+Banco BOCOM BBM,Bank of Communications,Fitch,2023-08-16,global,bank,bb- (VR),BBB- (LC IDR),3,,https://www.fitchratings.com/research/pt/banks/fitch-affirms-bocom-bbm-local-currency-idr-at-bbb-national-rating-at-aaa-bra-16-08-2023
+Banco BOCOM BBM,Bank of Communications,Fitch,2024-06-18,global,bank,bb (VR),BBB- (LC IDR),2,,https://www.fitchratings.com/research/banks/fitch-affirms-bocom-bbm-local-currency-idr-at-bbb-upgrades-viability-rating-to-bb-18-06-2024
+CPFL Energia,State Grid,Moody&#x27;s,2025-07-25,global,corporate,Ba1 (capped by sovereign),Baa2,2,,https://app.researchpool.com/provider/moodys-investors-service/moodys-ratings-assigns-baa2-to-cpfl-energia-outlook-stable-FLirrGYHQw
+Raízen,Shell / Cosan,Fitch,2026-02-09,global,corporate,b,B,0,no adjustment to stand-alone profile,https://investidor10.com.br/acoes/link_comunicado/RAIZ3/31550
+Engie Brasil,Engie,Fitch,2026-03-10,global,corporate,bbb- (implied),BBB- (LC IDR),0,rated on stand-alone profile; weak parent linkage,https://www.fitchratings.com/research/pt/corporate-finance/fitch-assigns-aaa-bra-to-engie-brasils-proposed-16th-debentures-issuance-10-03-2026
+Banco Volkswagen,Volkswagen Group,S&amp;P,2026-04-28,national,bank,bra,brAAA,5,,https://www.vwfs.com.br/content/dam/bluelabel/valid/www-vwfs-com-br/rating/VOLKSWAGEN-FINANCIAL-SERVICES-2026-RELATORIO-DE-CREDITO-AAA-SP.pdf
+Engie Brasil,Engie,Fitch,2026-08-10,global,corporate,bbb-,BBB (LC IDR),1,after parent&#x27;s in-kind capital contribution (Jirau stake),https://www.fitchratings.com/research/pt/corporate-finance/fitch-upgrades-engie-brasil-lc-idr-to-bbb-affirms-fc-idr-at-bb-outlook-stable-10-08-2026
+</code></pre>
+  <p class="small" style="margin-top:16px">Renan Pimentel, University of São Paulo. Pilot dataset prepared for the Yale Law School LL.M. research agenda, 2026.</p>
+</div></section>
+
+<script>
+{
+const data=[
+  ["Banco Volkswagen","S&P","28 Apr 2026","bank",5,"Volkswagen Group","national","bra","brAAA","","S&P report (issuer copy)","https://www.vwfs.com.br/content/dam/bluelabel/valid/www-vwfs-com-br/rating/VOLKSWAGEN-FINANCIAL-SERVICES-2026-RELATORIO-DE-CREDITO-AAA-SP.pdf"],
+  ["Banco BOCOM BBM","Fitch","16 Aug 2023","bank",3,"Bank of Communications","global","bb- (VR)","BBB- (LC IDR)","","Fitch rating action","https://www.fitchratings.com/research/pt/banks/fitch-affirms-bocom-bbm-local-currency-idr-at-bbb-national-rating-at-aaa-bra-16-08-2023"],
+  ["Banco BOCOM BBM","Fitch","18 Jun 2024","bank",2,"Bank of Communications","global","bb (VR)","BBB- (LC IDR)","","Fitch rating action","https://www.fitchratings.com/research/banks/fitch-affirms-bocom-bbm-local-currency-idr-at-bbb-upgrades-viability-rating-to-bb-18-06-2024"],
+  ["CPFL Energia","Moody's","25 Jul 2025","corporate",2,"State Grid","global","Ba1 (capped by sovereign)","Baa2","","Moody's press release","https://app.researchpool.com/provider/moodys-investors-service/moodys-ratings-assigns-baa2-to-cpfl-energia-outlook-stable-FLirrGYHQw"],
+  ["Ampla","S&P","6 Mar 2017","corporate",1,"Enel Americas","global","bb-","BB","","S&P report (issuer copy)","https://www.enel.com.br/content/dam/enel-br/investidores/rating/2017_MARCO.pdf"],
+  ["Engie Brasil","Fitch","10 Aug 2026","corporate",1,"Engie","global","bbb-","BBB (LC IDR)","After parent's in-kind capital contribution (Jirau stake)","Fitch rating action","https://www.fitchratings.com/research/pt/corporate-finance/fitch-upgrades-engie-brasil-lc-idr-to-bbb-affirms-fc-idr-at-bb-outlook-stable-10-08-2026"],
+  ["Engie Brasil","Fitch","10 Mar 2026","corporate",0,"Engie","global","bbb- (implied)","BBB- (LC IDR)","Rated on stand-alone profile; weak parent linkage","Fitch rating action","https://www.fitchratings.com/research/pt/corporate-finance/fitch-assigns-aaa-bra-to-engie-brasils-proposed-16th-debentures-issuance-10-03-2026"],
+  ["Raízen","Fitch","9 Feb 2026","corporate",0,"Shell / Cosan","global","b","B","No adjustment to stand-alone profile","Fitch rating action (issuer filing)","https://investidor10.com.br/acoes/link_comunicado/RAIZ3/31550"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("bars").innerHTML=data.map(d=>{
+  const w=d[4]/5*100;
+  return `<div class="row"><div class="lab">${esc(d[0])}<small>${esc(d[1])}, ${esc(d[2])}</small></div>
+  <div class="track"><i></i><i></i><i></i><i></i><i></i>
+  <div class="fill ${d[3]==="bank"?"bank":""}" style="width:${w}%"></div>
+  <div class="val" style="inset-inline-start:${w}%">${d[4]}</div></div></div>`}).join("");
+document.getElementById("rows").innerHTML=data.map(d=>`<tr><td>${esc(d[0])}</td><td>${esc(d[5])}</td><td>${esc(d[1])}</td><td>${esc(d[2])}</td><td>${esc(d[6])}</td><td>${esc(d[7])}</td><td>${esc(d[8])}</td><td class="num">${d[4]}</td><td>${esc(d[9])}</td><td><a href="${esc(d[11])}" rel="noopener">${esc(d[10])}</a></td></tr>`).join("");
+for(const b of document.querySelectorAll("[data-copy]")){
+  b.addEventListener("click",async()=>{
+    const t=document.getElementById(b.dataset.copy).textContent;
+    try{await navigator.clipboard.writeText(t);b.textContent="Copied";}
+    catch(e){b.textContent="Select the text to copy";}
+    setTimeout(()=>{b.textContent=b.dataset.copy==="py"?"Copy code":"Copy CSV"},1800);
+  });
+}
+}
+</script>
+</body>
+</html>
